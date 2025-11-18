@@ -4,12 +4,13 @@ import { ModalController } from '@ionic/angular';
 import { CalendarModal, CalendarModalOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-modal-range-backwards',
-  template: `
+    selector: 'demo-modal-range-backwards',
+    template: `
     <ion-button (click)="openCalendar()">
       range can Backwards
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalRangeBackwardsComponent {
   dateRange: {

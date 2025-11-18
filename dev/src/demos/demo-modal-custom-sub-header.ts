@@ -4,12 +4,13 @@ import { CalendarModalOptions } from '../ion2-calendar';
 import { SubHeaderCalendarModal } from './sub-header-calendar-modal';
 
 @Component({
-  selector: 'demo-modal-custom-sub-header',
-  template: `
+    selector: 'demo-modal-custom-sub-header',
+    template: `
     <ion-button (click)="openCalendar()">
       Custom Sub Header
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalCustomSubHeaderComponent {
   date: Date = new Date();

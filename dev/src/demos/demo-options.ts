@@ -4,8 +4,8 @@ import { ModalController } from '@ionic/angular';
 import { CalendarComponentOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-options',
-  template: `
+    selector: 'demo-options',
+    template: `
     <hr>
     <h3 style="text-align: center;">options</h3>
     <ion-list>
@@ -57,6 +57,7 @@ import { CalendarComponentOptions } from '../ion2-calendar';
                   format="YYYY-MM-DD">
     </ion-calendar>
   `,
+    standalone: false
 })
 export class DemoOptionsComponent {
   _color: string = 'primary';

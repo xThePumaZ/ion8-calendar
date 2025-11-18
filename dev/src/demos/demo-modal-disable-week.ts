@@ -4,12 +4,13 @@ import { ModalController } from '@ionic/angular';
 import { CalendarModal, CalendarModalOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-modal-disable-week',
-  template: `
+    selector: 'demo-modal-disable-week',
+    template: `
     <ion-button (click)="openCalendar()">
       disable-week
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalDisableWeekComponent {
   date: Date = new Date();

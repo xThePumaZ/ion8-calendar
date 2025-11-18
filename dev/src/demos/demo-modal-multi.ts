@@ -4,12 +4,13 @@ import { ModalController } from '@ionic/angular';
 import { CalendarModal, CalendarModalOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-modal-multi',
-  template: `
+    selector: 'demo-modal-multi',
+    template: `
     <ion-button (click)="openCalendar()">
       multi
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalMultiComponent {
   dates: Date[] = [

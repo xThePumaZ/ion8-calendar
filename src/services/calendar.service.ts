@@ -1,5 +1,5 @@
 import { Inject, Injectable, Optional } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 
 import {
   CalendarDay,
@@ -16,9 +16,6 @@ const isBoolean = (input: any) => input === true || input === false;
 
 @Injectable()
 export class CalendarService {
-  private readonly defaultOpts: InternalCalendarModalOptions;
-
-  public static readonly DEFAULT_DATE: Date = new Date(1971, 0, 1);
 
   constructor(@Optional() @Inject(DEFAULT_CALENDAR_OPTIONS) defaultOpts: InternalCalendarModalOptions) {
     this.defaultOpts = defaultOpts;
@@ -27,6 +24,9 @@ export class CalendarService {
   get DEFAULT_STEP() {
     return 6;
   }
+
+  public static readonly DEFAULT_DATE: Date = new Date(1971, 0, 1);
+  private readonly defaultOpts: InternalCalendarModalOptions;
 
   safeOpt(calendarOptions: any = {}): InternalCalendarModalOptions {
     const _disableWeeks: number[] = [];

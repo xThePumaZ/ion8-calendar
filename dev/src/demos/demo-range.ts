@@ -4,8 +4,8 @@ import { ModalController } from '@ionic/angular';
 import { CalendarComponentOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-range',
-  template: `
+    selector: 'demo-range',
+    template: `
     <hr>
     <h3 style="text-align: center;">range</h3>
     <ion-calendar [(ngModel)]="date"
@@ -15,6 +15,7 @@ import { CalendarComponentOptions } from '../ion2-calendar';
                   format="YYYY-MM-DD">
     </ion-calendar>
   `,
+    standalone: false
 })
 export class DemoRangeComponent {
   date: {

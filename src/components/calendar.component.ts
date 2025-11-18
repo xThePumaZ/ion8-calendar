@@ -12,7 +12,7 @@ import {
 import { CalendarService } from '../services/calendar.service';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { defaults, pickModes } from '../config';
 import { isIonIconsV4 } from '../utils/icons';
 
@@ -30,13 +30,13 @@ interface CompatibleIcons {
 }
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'ion-calendar',
-  providers: [ION_CAL_VALUE_ACCESSOR],
-  styleUrls: ['./calendar.component.scss'],
-  template: `
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'ion-calendar',
+    providers: [ION_CAL_VALUE_ACCESSOR],
+    styleUrls: ['./calendar.component.scss'],
+    template: `
     <div class="title">
-      <ng-template [ngIf]="_showMonthPicker" [ngIfElse]="title">
+      @if (_showMonthPicker) {
         <ion-button
           type="button"
           fill="clear"
@@ -46,27 +46,25 @@ interface CompatibleIcons {
           {{ _monthFormat(monthOpt.original.time) }}
           <ion-icon
             class="arrow-dropdown"
-            [name]="_view === 'days' ? _compatibleIcons.caretDown : _compatibleIcons.caretUp"></ion-icon>
+          [name]="_view === 'days' ? _compatibleIcons.caretDown : _compatibleIcons.caretUp"></ion-icon>
         </ion-button>
-      </ng-template>
-      <ng-template #title>
+      } @else {
         <div class="switch-btn" [attr.aria-label]="getDate(monthOpt.original.time) | date : MONTH_DATE_FORMAT">
           {{ _monthFormat(monthOpt.original.time) }}
         </div>
-      </ng-template>
-      <ng-template [ngIf]="_showToggleButtons">
+      }
+      @if (_showToggleButtons) {
         <ion-button type="button" fill="clear" class="back" [disabled]="!canBack()" (click)="prev()">
           <ion-icon slot="icon-only" size="small" [name]="_compatibleIcons.chevronBack"></ion-icon>
         </ion-button>
         <ion-button type="button" fill="clear" class="forward" [disabled]="!canNext()" (click)="next()">
           <ion-icon slot="icon-only" size="small" [name]="_compatibleIcons.chevronForward"></ion-icon>
         </ion-button>
-      </ng-template>
+      }
     </div>
-    <ng-template [ngIf]="_view === 'days'" [ngIfElse]="monthPicker">
+    @if (_view === 'days') {
       <ion-calendar-week color="transparent" [weekArray]="_d.weekdays || []" [weekStart]="_d.weekStart || 1">
       </ion-calendar-week>
-
       <ion-calendar-month
         [componentMode]="true"
         [(ngModel)]="_calendarMonthValue"
@@ -80,17 +78,17 @@ interface CompatibleIcons {
         [pickMode]="_d.pickMode"
         [color]="_d.color">
       </ion-calendar-month>
-    </ng-template>
-
-    <ng-template #monthPicker>
+    } @else {
       <ion-calendar-month-picker
         [color]="_d.color"
         [monthFormat]="_options.monthPickerFormat || []"
         (select)="monthOnSelect($event)"
         [month]="monthOpt">
       </ion-calendar-month-picker>
-    </ng-template>
-  `,
+    }
+
+    `,
+    standalone: false
 })
 export class CalendarComponent implements ControlValueAccessor, OnInit {
   _d!: InternalCalendarModalOptions;

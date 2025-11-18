@@ -12,41 +12,54 @@ import {
 import {IonContent, ModalController, NavParams} from '@ionic/angular';
 import {CalendarDay, CalendarModalOptions, CalendarMonth, InternalCalendarModalOptions} from '../calendar.model';
 import {CalendarService} from '../services/calendar.service';
-import * as moment from 'moment';
+import moment from 'moment';
 import {pickModes} from '../config';
 
 const NUM_OF_MONTHS_TO_CREATE = 6;
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'ion-calendar-modal',
-  styleUrls: ['./calendar.modal.scss'],
-  template: `
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'ion-calendar-modal',
+    styleUrls: ['./calendar.modal.scss'],
+    template: `
     <ion-header>
       <ion-toolbar [color]="_d.color || ''">
         <ion-buttons slot="start">
           <ion-button type="button" slot="icon-only" fill="clear" (click)="onCancel()">
-            <span *ngIf="_d.closeLabel !== '' && !_d.closeIcon">{{ _d.closeLabel }}</span>
-            <ion-icon *ngIf="_d.closeIcon" name="close"></ion-icon>
+            @if (_d.closeLabel !== '' && !_d.closeIcon) {
+              <span>{{ _d.closeLabel }}</span>
+            }
+            @if (_d.closeIcon) {
+              <ion-icon name="close"></ion-icon>
+            }
           </ion-button>
         </ion-buttons>
 
         <ion-title>{{ _d.title }}</ion-title>
 
         <ion-buttons slot="end">
-          <ion-button type="button" *ngIf="!!_d.clearLabel" fill="clear" [disabled]="!canClear()" (click)="clear()">
-            <span *ngIf="_d.clearLabel !== ''">{{ _d.clearLabel }}</span>
-          </ion-button>
-          <ion-button
-            type="button"
-            slot="icon-only"
-            *ngIf="!_d.autoDone"
-            fill="clear"
-            [disabled]="!canDone()"
-            (click)="done()">
-            <span *ngIf="_d.doneLabel !== '' && !_d.doneIcon">{{ _d.doneLabel }}</span>
-            <ion-icon *ngIf="_d.doneIcon" name="checkmark"></ion-icon>
-          </ion-button>
+          @if (!!_d.clearLabel) {
+            <ion-button type="button" fill="clear" [disabled]="!canClear()" (click)="clear()">
+              @if (_d.clearLabel !== '') {
+                <span>{{ _d.clearLabel }}</span>
+              }
+            </ion-button>
+          }
+          @if (!_d.autoDone) {
+            <ion-button
+              type="button"
+              slot="icon-only"
+              fill="clear"
+              [disabled]="!canDone()"
+              (click)="done()">
+              @if (_d.doneLabel !== '' && !_d.doneIcon) {
+                <span>{{ _d.doneLabel }}</span>
+              }
+              @if (_d.doneIcon) {
+                <ion-icon name="checkmark"></ion-icon>
+              }
+            </ion-button>
+          }
         </ion-buttons>
       </ion-toolbar>
 
@@ -62,11 +75,11 @@ const NUM_OF_MONTHS_TO_CREATE = 6;
       [scrollEvents]="true"
       [ngClass]="{ 'multi-selection': _d.pickMode === 'multi' }">
       <div #months>
-        <ng-template ngFor let-month [ngForOf]="calendarMonths" [ngForTrackBy]="trackByIndex" let-i="index">
+        @for (month of calendarMonths; track trackByIndex(i, month); let i = $index) {
           <div class="month-box"
-               [class.month-invisible]="!scrolledToInitialPosition"
-               [attr.data-month]="_monthFormatYYYYMM(month.original.date)"
-               [attr.id]="'month-' + i">
+            [class.month-invisible]="!scrolledToInitialPosition"
+            [attr.data-month]="_monthFormatYYYYMM(month.original.date)"
+            [attr.id]="'month-' + i">
             <h4 class="text-center month-title">{{ _monthFormat(month.original.date) }}</h4>
             <ion-calendar-month
               [month]="month"
@@ -78,14 +91,15 @@ const NUM_OF_MONTHS_TO_CREATE = 6;
               [(ngModel)]="datesTemp">
             </ion-calendar-month>
           </div>
-        </ng-template>
+        }
       </div>
 
       <ion-infinite-scroll threshold="25%" (ionInfinite)="nextMonth($event)" position="bottom">
         <ion-infinite-scroll-content></ion-infinite-scroll-content>
       </ion-infinite-scroll>
     </ion-content>
-  `,
+    `,
+    standalone: false
 })
 // eslint-disable-next-line @angular-eslint/component-class-suffix
 export class CalendarModal implements OnInit, AfterViewInit {

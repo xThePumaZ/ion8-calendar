@@ -17,7 +17,6 @@ export function calendarController(modalCtrl: ModalController, calSvc: CalendarS
   imports: [CommonModule, IonicModule, FormsModule],
   declarations: CALENDAR_COMPONENTS,
   exports: CALENDAR_COMPONENTS,
-  entryComponents: CALENDAR_COMPONENTS,
   providers: [
     CalendarService,
     {

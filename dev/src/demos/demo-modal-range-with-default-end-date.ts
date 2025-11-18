@@ -4,12 +4,13 @@ import { ModalController } from '@ionic/angular';
 import { CalendarModal, CalendarModalOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-range-with-default-end-date',
-  template: `
+    selector: 'demo-range-with-default-end-date',
+    template: `
     <ion-button (click)="openCalendar()">
       end date defaulted to start date
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalRangeWithDefaultEndDate {
   dateRange: {
