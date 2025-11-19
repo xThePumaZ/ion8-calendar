@@ -10,22 +10,22 @@ export const MONTH_VALUE_ACCESSOR: any = {
 };
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'ion-calendar-month',
-  providers: [MONTH_VALUE_ACCESSOR],
-  styleUrls: ['./month.component.scss'],
-  // tslint:disable-next-line:use-host-property-decorator
-  // eslint-disable-next-line @angular-eslint/no-host-metadata-property
-  host: {
-    '[class.component-mode]': 'componentMode',
-  },
-  template: `
+    // eslint-disable-next-line @angular-eslint/component-selector
+    selector: 'ion-calendar-month',
+    providers: [MONTH_VALUE_ACCESSOR],
+    styleUrls: ['./month.component.scss'],
+    // tslint:disable-next-line:use-host-property-decorator
+    // eslint-disable-next-line @angular-eslint/no-host-metadata-property
+    host: {
+        '[class.component-mode]': 'componentMode',
+    },
+    template: `
     <div [class]="color">
-      <ng-template [ngIf]="!_isRange" [ngIfElse]="rangeBox">
+      @if (!_isRange) {
         <div class="days-box">
-          <ng-template ngFor let-day [ngForOf]="month.days || []">
+          @for (day of month.days || []; track day) {
             <div class="days">
-              <ng-container *ngIf="day">
+              @if (day) {
                 <button
                   type="button"
                   [class]="'days-btn ' + day.cssClass"
@@ -38,17 +38,17 @@ export const MONTH_VALUE_ACCESSOR: any = {
                   [disabled]="day.disable"
                   [attr.aria-label]="getDayLabel(day) | date : DAY_DATE_FORMAT">
                   <p>{{ day.title }}</p>
-                  <small *ngIf="day.subTitle">{{ day?.subTitle }}</small>
+                  @if (day.subTitle) {
+                    <small>{{ day?.subTitle }}</small>
+                  }
                 </button>
-              </ng-container>
+              }
             </div>
-          </ng-template>
+          }
         </div>
-      </ng-template>
-
-      <ng-template #rangeBox>
+      } @else {
         <div class="days-box">
-          <ng-template ngFor let-day [ngForOf]="month.days || []">
+          @for (day of month.days || []; track day) {
             <div
               class="days"
               [class.startSelection]="isStartSelection(day)"
@@ -56,7 +56,7 @@ export const MONTH_VALUE_ACCESSOR: any = {
               [class.is-first-wrap]="day?.isFirst"
               [class.is-last-wrap]="day?.isLast"
               [class.between]="isBetween(day)">
-              <ng-container *ngIf="day">
+              @if (day) {
                 <button
                   type="button"
                   [class]="'days-btn ' + day.cssClass"
@@ -70,15 +70,19 @@ export const MONTH_VALUE_ACCESSOR: any = {
                   [class.on-selected]="isSelected(day.time)"
                   [disabled]="day.disable">
                   <p>{{ day.title }}</p>
-                  <small *ngIf="day.subTitle">{{ day?.subTitle }}</small>
+                  @if (day.subTitle) {
+                    <small>{{ day?.subTitle }}</small>
+                  }
                 </button>
-              </ng-container>
+              }
             </div>
-          </ng-template>
+          }
         </div>
-      </ng-template>
+      }
+    
     </div>
-  `,
+    `,
+    standalone: false
 })
 export class MonthComponent implements ControlValueAccessor, AfterViewInit {
   @Input() componentMode = false;

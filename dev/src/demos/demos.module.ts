@@ -48,6 +48,5 @@ const COMPONENTS = [
   declarations: [...COMPONENTS],
   imports: [CommonModule, IonicModule, FormsModule, CalendarModule],
   exports: [...COMPONENTS],
-  entryComponents: [...COMPONENTS],
 })
 export class DemosModule {}

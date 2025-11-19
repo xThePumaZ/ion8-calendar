@@ -4,12 +4,13 @@ import { ModalController } from '@ionic/angular';
 import { CalendarModal, CalendarModalOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-modal-range',
-  template: `
+    selector: 'demo-modal-range',
+    template: `
     <ion-button (click)="openCalendar()">
       range
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalRangeComponent {
   dateRange: {

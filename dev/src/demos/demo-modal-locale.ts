@@ -1,16 +1,17 @@
 import { Component } from '@angular/core';
 import { ModalController } from '@ionic/angular';
-import * as moment from 'moment';
+import moment from 'moment';
 
 import { CalendarModal, CalendarModalOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-modal-locale',
-  template: `
+    selector: 'demo-modal-locale',
+    template: `
     <ion-button (click)="openCalendar()">
       locale
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalLocaleComponent {
   date: Date = new Date();

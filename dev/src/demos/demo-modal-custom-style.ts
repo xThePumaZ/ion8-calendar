@@ -4,12 +4,13 @@ import { ModalController } from '@ionic/angular';
 import { CalendarModal, CalendarModalOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-modal-custom-style',
-  template: `
+    selector: 'demo-modal-custom-style',
+    template: `
     <ion-button (click)="openCalendar()">
       custom-style
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalCustomStyleComponent {
   date: Date = new Date();

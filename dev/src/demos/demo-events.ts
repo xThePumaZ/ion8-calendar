@@ -4,8 +4,8 @@ import { ToastController } from '@ionic/angular';
 import { CalendarComponentOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-events',
-  template: `
+    selector: 'demo-events',
+    template: `
     <hr>
     <h3 style="text-align: center;">events</h3>
     <ion-calendar [(ngModel)]="date"
@@ -19,6 +19,7 @@ import { CalendarComponentOptions } from '../ion2-calendar';
                   format="YYYY-MM-DD">
     </ion-calendar>
   `,
+    standalone: false
 })
 export class DemoEventsComponent {
   date: {

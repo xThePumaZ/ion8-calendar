@@ -4,8 +4,8 @@ import { ToastController } from '@ionic/angular';
 import { CalendarComponent, CalendarComponentOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-methods',
-  template: `
+    selector: 'demo-methods',
+    template: `
     <hr>
     <h3 style="text-align: center;">methods</h3>
     <ion-button (click)="getCalendarViewDate()">get view date</ion-button>
@@ -18,6 +18,7 @@ import { CalendarComponent, CalendarComponentOptions } from '../ion2-calendar';
                   format="YYYY-MM-DD">
     </ion-calendar>
   `,
+    standalone: false
 })
 export class DemoMethodsComponent {
   @ViewChild('calendar', { read: CalendarComponent })

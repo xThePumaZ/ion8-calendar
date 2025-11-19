@@ -4,12 +4,13 @@ import { ModalController } from '@ionic/angular';
 import { CalendarModal, CalendarModalOptions } from '../ion2-calendar';
 
 @Component({
-  selector: 'demo-modal-default-scroll',
-  template: `
+    selector: 'demo-modal-default-scroll',
+    template: `
     <ion-button (click)="openCalendar()">
       default-scroll-to
     </ion-button>
   `,
+    standalone: false
 })
 export class DemoModalDefaultScrollComponent {
   date: Date = new Date(2017, 4, 1);
